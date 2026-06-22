@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Playful vibrant brand colors */
+  --color-yellow: #facc15;
+  --color-yellow-dark: #eab308;
+  --color-blue: #3b82f6;
+  --color-purple: #a855f7;
+  --color-green: #22c55e;
+  --color-coral: #f43f5e;
+
+  --bg-light: #fffef5;
+  --text-dark: #1e293b;
+  --text-muted: #475569;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: #fffef5;
+  --color-foreground: #1e293b;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  font-family: var(--font-geist-sans);
+  background: #fffef5;
+  color: #1e293b;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Premium playful button styles */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full px-8 py-3.5 font-semibold text-lg transition-all duration-200 shadow-lg hover:shadow-xl active:scale-[0.985];
+}
+
+.btn-yellow {
+  @apply bg-[#facc15] text-[#1e293b] hover:bg-[#eab308] hover:text-black;
+}
+
+.btn-blue {
+  @apply bg-[#3b82f6] text-white hover:bg-[#2563eb];
+}
+
+.btn-purple {
+  @apply bg-[#a855f7] text-white hover:bg-[#9333ea];
+}
+
+.btn-outline {
+  @apply border-2 border-white/90 text-white hover:bg-white hover:text-[#1e293b] backdrop-blur-sm;
+}
+
+/* Card styles */
+.attraction-card {
+  @apply relative overflow-hidden rounded-3xl bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl;
+}
+
+.party-card {
+  @apply relative overflow-hidden rounded-3xl bg-white border border-slate-100 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl;
+}
+
+/* Section headings with playful underline accent */
+.section-title {
+  @apply text-4xl md:text-5xl font-bold tracking-tight;
+}
+
+.accent-bar {
+  @apply inline-block h-1.5 w-12 rounded-full bg-gradient-to-r from-[#facc15] via-[#3b82f6] to-[#a855f7];
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Navbar link styles */
+.nav-link {
+  @apply relative font-medium text-slate-700 transition-colors hover:text-[#1e293b];
+}
+
+.nav-link:after {
+  content: "";
+  @apply absolute left-0 -bottom-0.5 h-[2px] w-0 bg-[#facc15] transition-all duration-200;
+}
+
+.nav-link:hover:after {
+  @apply w-full;
+}
+
+/* Floating decorative shapes */
+.floating-shape {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+/* Mobile menu */
+.mobile-menu {
+  @apply fixed inset-0 z-50 bg-black/60 backdrop-blur-sm md:hidden;
+}
+
+/* Gallery image styles */
+.gallery-img {
+  @apply overflow-hidden rounded-2xl transition-transform duration-500;
 }
